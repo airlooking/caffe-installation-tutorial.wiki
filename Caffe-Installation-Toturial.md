@@ -45,7 +45,7 @@
 
 ## Step 2 -- Install Nvidia driver    
 ##### 2.1 Search NVIDIA driver    
-We can firstly go to official [NVIDIA driver download page](http://www.nvidia.com/Download/index.aspx) and select the corresponding parameters of your platform. Here is my selected page.![Download parameters](/home/cheng/Pictures/nvidia.png)<br><br>Click on the search button and it would turn to download page, then we can click to download the driver,the document will be downloaded to ***Downloads folder*** in home folder.<br><br> ![download page](/home/cheng/Pictures/nvidia2.png) <br><br>
+We can firstly go to official [NVIDIA driver download page](http://www.nvidia.com/Download/index.aspx) and select the corresponding parameters of your platform. <br>Click on the search button and it would turn to download page, then we can click to download the driver,the document will be downloaded to ***Downloads folder*** in home folder.<br><br> 
 ##### 2.2 Install NVIDIA driver<br>
 &emsp;Firstly, we would add the original vga into blacklist. In the command window, input `sudo gedit /etc/modprobe.d/blacklist.conf` , input your password and then in the last line add `blacklist nouveau`, save it and then input `sudo update-initramfs -u` in the command window, finally, restart your conputer.<br>
 &emsp;Most importantly, we should install driver under text interface, we can transfer graphical interface into text interface through `Ctrl+Alt+F1~F6`. You should input your usrname and password to login in. <br>
@@ -62,13 +62,12 @@ Then input `sudo service lightdm stop`, then we can install Nvidia driver.<br>
 &emsp;Following the guide to finish installation, finally reboot your system. <br>    
 &emsp;**Note:** `If you have the problem in infinitely loop login, you can use the command above to avoid this problem. It's useful.`   <br><br>
 &emsp;You can use the command `sudo nvidia-smi` to check if the nvidia driver is correctly installed. If the GPU information is listed such as the following, it means your nvidia driver is correctly installed.<br><br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;![driver](../Pictures/nvidia3.png) <br><br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
 
 
 ## Step 3 -- Install CUDA    
 ##### 3.1 Download CUDA    
-Firstly, we would go to [CUDA toolkit Download](https://developer.nvidia.com/cuda-downloads) page. Select your target platform, my platform is Ubuntu16.04 64bit, the following image is my choice.<br><br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;![cuda_download](../Pictures/cuda.png) <br>    
+Firstly, we would go to [CUDA toolkit Download](https://developer.nvidia.com/cuda-downloads) page. Select your target platform, my platform is Ubuntu16.04 64bit.<br><br> 
 The .run file will be downloaded to ***Downloads folder*** in home folder.
 ##### 3.2 Install CUDA  
 ```command
@@ -85,7 +84,6 @@ After that, we could configure the environment. Input the command `sudo gedit ~/
 ## Step 4 -- Install cuDNN  
 ##### 4.1 Download cuDNN    
 Firstly, we go to the [cuDNN download page](https://developer.nvidia.com/rdp/form/cudnn-download-survey), it's necesscry to mention that it need membership tho download cuDNN, you can register freely and finish some survey then you can download cuDNN.    
-<br>![cudnn](../Pictures/cudnn.png)    
 <br>The compressed file would be downloaded to ***Downloads folder*** in home folder. Uncompressed the file, you can get a file named *cuda*.
 ##### 4.2 Configure cuDNN   
 ```
@@ -101,8 +99,7 @@ Conduct the following command to configure cudnn:
     sudo ln -s libcudnn.so.7.0.1 libcudnn.so.7
     sudo ln -s libcudnn.so.7 libcudnn.so
 ```    
-Using the command `ls -al | grep libcudnn` to check if the soft link is correctly set. If the result shows as following, it's alright.    
-<br>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;![cudnn1](../Pictures/cudnn1.png)    
+Using the command `ls -al | grep libcudnn` to check if the soft link is correctly set.    
 <br>Then we set some environment variables:    
 `sudo gedit /etc/profile` and write `export PATH=/usr/local/cuda/bin:$PATH` into it.    
 `sudo vim /etc/ld.so.conf.d/cuda.conf`, write `/usr/local/cuda/lib64` into it and then `sudo ldconfig` to make the link validly.    
