@@ -45,7 +45,7 @@
 
 ## Step 2 -- Install Nvidia driver    
 ##### 2.1 Search NVIDIA driver    
-We can firstly go to official [NVIDIA driver download page](http://www.nvidia.com/Download/index.aspx) and select the corresponding parameters of your platform. Here is my selected page.![Download parameters](../Pictures/nvidia.png)<br><br>Click on the search button and it would turn to download page, then we can click to download the driver,the document will be downloaded to ***Downloads folder*** in home folder.<br><br> ![download page](../Pictures/nvidia2.png) <br><br>
+We can firstly go to official [NVIDIA driver download page](http://www.nvidia.com/Download/index.aspx) and select the corresponding parameters of your platform. Here is my selected page.![Download parameters](/home/cheng/Pictures/nvidia.png)<br><br>Click on the search button and it would turn to download page, then we can click to download the driver,the document will be downloaded to ***Downloads folder*** in home folder.<br><br> ![download page](/home/cheng/Pictures/nvidia2.png) <br><br>
 ##### 2.2 Install NVIDIA driver<br>
 &emsp;Firstly, we would add the original vga into blacklist. In the command window, input `sudo gedit /etc/modprobe.d/blacklist.conf` , input your password and then in the last line add `blacklist nouveau`, save it and then input `sudo update-initramfs -u` in the command window, finally, restart your conputer.<br>
 &emsp;Most importantly, we should install driver under text interface, we can transfer graphical interface into text interface through `Ctrl+Alt+F1~F6`. You should input your usrname and password to login in. <br>
