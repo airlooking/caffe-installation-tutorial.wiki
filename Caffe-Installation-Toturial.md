@@ -109,8 +109,7 @@ Using the command `ls -al | grep libcudnn` to check if the soft link is correctl
     sudo make
     sudo ./deviceQuery
 ```
-If the result is as following, it means the CUDA and cuDNN are correctly installed.    
-<br>![cuda_sample](../Pictures/cuda_sample.png)    
+If the result is as following, it means the CUDA and cuDNN are correctly installed.      
 
 ## Step 5 -- Install OpenCV
 We could go to the official [opencv  releases](http://opencv.org/releases.html) website to select the version of opencv. I would download the 3.3.0 source code. If you haven't install cmake yet, please install it firstly. Then we would compile the source code and install it:        
